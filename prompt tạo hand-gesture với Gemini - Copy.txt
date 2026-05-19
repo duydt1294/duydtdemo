@@ -1,0 +1,25 @@
+Prompt: Xây dựng Ứng dụng Creative Tech "AI Gesture-Controlled Particles"
+Vai trò: Bạn là một Senior Full-stack Developer chuyên về WebGL, Three.js và Computer Vision.
+Mục tiêu: Viết một file HTML duy nhất chứa ứng dụng tương tác 3D sử dụng hệ thống hạt (Particles) được điều khiển bằng cử chỉ tay qua Webcam.
+1. Kiến trúc Kỹ thuật (Tech Stack)
+•	Frontend Framework: Tailwind CSS cho UI.
+•	3D Engine: Three.js (ES Modules qua CDN).
+•	AI Vision: MediaPipe Hands (Hand Landmarker) để nhận diện khớp tay.
+•	Assets: FontAwesome cho icon, Google Fonts (Inter) cho typography.
+2. Yêu cầu chi tiết về Logic 3D
+•	Hệ thống hạt: Tạo 18.000 hạt sử dụng THREE.BufferGeometry và PointsMaterial. Sử dụng kỹ thuật Additive Blending và texture hình đĩa để tạo hiệu ứng phát sáng.
+•	Morphing Logic: Viết các hàm toán học (như tọa độ cầu, công thức hình tim, vòng nhẫn Saturn) để tính toán targetPositions. Sử dụng phương pháp nội suy (Interpolation) trong vòng lặp animate để các hạt di chuyển mượt mà giữa các hình khối khi người dùng chuyển chế độ.
+•	Tương tác vật lý:
+o	Scale theo cử chỉ: Tính toán khoảng cách giữa cổ tay và các đầu ngón tay. Nếu tay mở (Open), các hạt giãn nở và rung động mạnh; nếu tay nắm (Fist), các hạt co lại cực nhỏ.
+o	Xoay theo vị trí: Lấy tọa độ knuckle (khớp ngón giữa) làm tâm để xoay toàn bộ hệ thống hạt theo hướng di chuyển của bàn tay trong không gian 3D.
+3. Yêu cầu về Giao diện & Trải nghiệm (UI/UX)
+•	Phong cách thiết kế: Dark mode, giao diện Glassmorphism (nền tối, độ mờ cao, viền mỏng).
+•	Thanh điều khiển:
+o	Hàng nút bấm chọn hình dạng: Sphere, Heart, Saturn, Flower, Zen, Fireworks (kèm icon tương ứng).
+o	Bộ chọn màu (Color Picker) tác động trực tiếp lên material.color.
+•	Webcam Preview: Một khung nhỏ được bo góc, có hiệu ứng soi gương (scaleX(-1)) và chỉ báo trạng thái (đèn LED xanh/đỏ khi nhận diện được tay).
+•	Màn hình chờ (Loading): Thiết kế overlay màu đen với vòng xoay loading và dòng chữ "INITIALIZING AI VISION..." cho đến khi model MediaPipe được tải xong.
+4. Hiệu suất & Tối ưu hóa
+•	Xử lý sự kiện window.resize để cập nhật Camera Aspect và Renderer Size.
+•	Sử dụng requestAnimationFrame để duy trì 60 FPS.
+•	Tối ưu hóa việc cập nhật thuộc tính vị trí của BufferGeometry bằng position.needsUpdate = true.
